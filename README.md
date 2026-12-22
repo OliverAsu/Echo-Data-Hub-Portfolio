@@ -1,96 +1,68 @@
 # ECHO DATA HUB
 
-**An Online Mobile Data Bundle Sales Platform**
+**A Django-powered online data bundle shop built for customers in Ghana.**
 
-[Visit the Live Website](https://echo-datahub.onrender.com)
+ECHO DATA HUB lets customers browse data packages across supported mobile networks, select a bundle, pay securely through Paystack, and check an order using the beneficiary phone number. The application connects to the MyDataGigs supplier API to submit eligible paid orders and synchronise delivery progress.
 
-## Project Overview
-
-ECHO DATA HUB is an online platform developed to make purchasing mobile data bundles more convenient for customers in Ghana. Customers can browse available data packages, select a bundle, make payments online and track their orders.
-
-The application was built with Python and Django. It integrates with Paystack for payment processing and MyDataGigs for data bundle fulfilment.
-
-## Key Features
-
-- **Data bundle catalogue:** Displays available mobile data packages across supported networks, including MTN, Telecel and AT.
-- **Online checkout:** Allows customers to select a package and provide the beneficiary's phone number. A customer email address can also be provided optionally.
-- **Payment integration:** Uses Paystack to process and verify customer payments.
-- **Order fulfilment:** Connects to the MyDataGigs API to submit paid orders for processing and delivery.
-- **Order tracking:** Allows customers to look up recent orders using the beneficiary phone number.
-- **Administrative dashboard:** Provides order and package management through Django's administration interface.
-- **Supplier status synchronisation:** Retrieves order statuses from MyDataGigs and updates the corresponding ECHO DATA HUB order records.
-- **Manual order management:** Allows an administrator to manage exceptional orders, including manually marking an order as Failed.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| Django | Backend web framework |
-| HTML | Webpage structure |
-| CSS | Styling and presentation |
-| JavaScript | Frontend interactions |
-| PostgreSQL (Neon) | Live relational database |
-| Paystack API | Online payment processing and verification |
-| MyDataGigs API | Data bundle order submission and delivery-status lookup |
-| Git and GitHub | Version control and project documentation |
-| Render | Application hosting and deployment |
-| Gunicorn | WSGI application server |
-
-## How the Application Works
-
-1. A customer visits the website and chooses a data bundle.
-2. The customer enters the beneficiary's phone number and proceeds to checkout.
-3. Paystack processes the payment.
-4. Django verifies the payment and submits the paid order to MyDataGigs.
-5. MyDataGigs processes the order and handles bundle delivery.
-6. ECHO DATA HUB retrieves the supplier's order status and updates its order record.
-7. The customer can use the order-tracking page to check recent orders associated with the beneficiary phone number.
-
-## Order Status Management
-
-The application maintains separate payment and order statuses.
-
-The order statuses displayed in the administrative dashboard are:
-
-- **Awaiting Process**
-- **In Progress**
-- **Rejected**
-- **Delivered**
-- **Failed** — an administrator can use this status as a manual override. Automatic supplier-status checks do not overwrite an order while it is marked Failed.
+**Live website:** https://echo-datahub.onrender.com  
+**Source code:** https://github.com/OliverAsu/echo-datahub
 
 ## Screenshots
 
-Screenshots of the live application will be added here.
+### Customer experience
 
-### Homepage
+| Homepage | MTN bundles |
+|---|---|
+| ![ECHO DATA HUB homepage](screenshots/homepage.jpg) | ![MTN data bundles](screenshots/mtn-bundles.jpg) |
 
-_Add homepage screenshot here._
+| Telecel bundles | AT iShare bundles |
+|---|---|
+| ![Telecel data bundles](screenshots/telecel-bundles.jpg) | ![AT iShare data bundles](screenshots/at-ishare-bundles.jpg) |
 
-### Data Bundle Catalogue
+| AT Big Data bundles | Checkout |
+|---|---|
+| ![AT Big Data bundles](screenshots/at-big-data-bundles.jpg) | ![Checkout page](screenshots/checkout.jpg) |
 
-_Add data bundle catalogue screenshot here._
+### Order tracking and administration
 
-### Checkout
+| Order tracking | Django admin dashboard |
+|---|---|
+| ![Order tracking page](screenshots/order-tracking.jpg) | ![Django admin dashboard](screenshots/admin-dashboard.jpg) |
 
-_Add checkout screenshot here._
+**Order management:** the following admin screenshot has customer identifiers and transaction amounts concealed for privacy.
 
-### Order Tracking
+![Redacted Django order list](screenshots/admin-orders-redacted.jpg)
 
-_Add order tracking screenshot here._
+## Main features
 
-### Administrative Dashboard
+- Browse data packages for MTN, Telecel, AT iShare and AT Big Data.
+- Display package-specific selling prices managed through the Django administration interface.
+- Checkout with a beneficiary phone number and optional customer email address.
+- Initialise and verify Paystack payments, with webhook support for payment confirmation.
+- Submit eligible paid orders to the MyDataGigs supplier API.
+- Check supplier delivery progress and reflect supplier statuses in the order record.
+- Allow customers to look up recent orders using the beneficiary phone number.
+- Manage data packages and orders through Django Admin.
 
-_Add Django admin screenshot here._
+## Technology stack
 
-## Live Application
+- **Backend:** Python, Django
+- **Database:** PostgreSQL (Neon)
+- **Payments:** Paystack
+- **Bundle supplier integration:** MyDataGigs REST API
+- **Deployment:** Render
+- **Frontend:** HTML, CSS, Django templates
 
-**Website:** [https://echo-datahub.onrender.com](https://echo-datahub.onrender.com)
+## How the order flow works
 
-## Project Information
+1. A customer selects a network and data package.
+2. The customer enters the recipient's phone number and proceeds to Paystack checkout.
+3. The application verifies the payment before treating the order as paid.
+4. An eligible paid order is submitted to MyDataGigs for fulfilment.
+5. Supplier status updates are reflected in the application, and the customer can check progress on the Track Order page.
 
-ECHO DATA HUB is a practical web application project demonstrating backend web development, relational database management, third-party API integration, online payment processing, order fulfilment workflows and deployment of a Django application.
+## Notes
 
----
-
-**Repository purpose:** Project portfolio and documentation only. This repository contains no application source code.
+- The screenshots are included for demonstration and portfolio purposes.
+- Administrative order information in the public screenshot has been redacted.
+- No API keys, payment secrets, database credentials or customer contact details should be committed to this repository.
