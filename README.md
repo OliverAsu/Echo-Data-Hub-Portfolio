@@ -30,11 +30,26 @@ ECHO DATA HUB is an online platform that lets customers browse data packages acr
 ## System architecture
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "stepAfter", "nodeSpacing": 20, "rankSpacing": 55}}}%%
 flowchart TD
-    A[Customer - Web Browser] --> B[Django Application - Render]
-    B <--> C[PostgreSQL - Neon]
-    B <--> D[Paystack Payment API]
-    B <--> E[MyDataGigs Supplier API]
+    A("<b>Customer</b><br/>Web browser")
+    B("<b>Django application</b><br/>Python · HTML · CSS<br/>Hosted on Render")
+    C("<b>PostgreSQL</b><br/>Neon<br/>Data storage")
+    D("<b>Paystack</b><br/>Payment API<br/>Payment verification")
+    E("<b>MyDataGigs</b><br/>Supplier API<br/>Bundle delivery")
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+
+    style A fill:#eceef2,stroke:#64748b,color:#171717,stroke-width:1.5px
+    style B fill:#e7f4ec,stroke:#16a34a,color:#171717,stroke-width:1.5px
+    style C fill:#eaf0fc,stroke:#2563eb,color:#171717,stroke-width:1.5px
+    style D fill:#e7f4f6,stroke:#0891b2,color:#171717,stroke-width:1.5px
+    style E fill:#fcf4e8,stroke:#d97706,color:#171717,stroke-width:1.5px
+
+    linkStyle default stroke:#555555,stroke-width:1.2px
 ```
 
 ## How the order flow works
